@@ -74,7 +74,7 @@
     <a
       id="btnIngresar"
       class="boton"
-      href="https://script.google.com/macros/s/AKfycbyWlhBGvrdTVmqdxW622117tkjwlxze0l1B5b7Am2zMhVu0TJJw0f098oeIgr7YtPg0/exec"
+      href="TU_URL_EXEC_AQUI"
     >
       INGRESAR
     </a>
@@ -82,50 +82,8 @@
 
   <script>
     const btnIngresar = document.getElementById("btnIngresar");
-    const URL_DESTINO = btnIngresar.getAttribute("href");
-
-    function construirUrl(base, lat, lng) {
-      try {
-        const u = new URL(base);
-        if (lat !== "" && lng !== "" && lat != null && lng != null) {
-          u.searchParams.set("lat", String(lat));
-          u.searchParams.set("lng", String(lng));
-        }
-        return u.toString();
-      } catch (_e) {
-        return base;
-      }
-    }
-
-    btnIngresar.addEventListener("click", (e) => {
-      e.preventDefault();
+    btnIngresar.addEventListener("click", () => {
       btnIngresar.textContent = "INGRESANDO...";
-
-      let salio = false;
-      const ir = (lat = "", lng = "") => {
-        if (salio) return;
-        salio = true;
-        window.location.href = construirUrl(URL_DESTINO, lat, lng);
-      };
-
-      if (!("geolocation" in navigator) || !URL_DESTINO) {
-        ir();
-        return;
-      }
-
-      const respaldo = setTimeout(() => ir(), 1500);
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          clearTimeout(respaldo);
-          ir(pos.coords.latitude, pos.coords.longitude);
-        },
-        () => {
-          clearTimeout(respaldo);
-          ir();
-        },
-        { enableHighAccuracy: true, timeout: 1500, maximumAge: 60000 }
-      );
     });
   </script>
 </body>
