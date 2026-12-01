@@ -74,7 +74,7 @@
     <a
       id="btnIngresar"
       class="boton"
-      href="TU_URL_EXEC_ACTIVA_AQUI"
+      href="https://script.google.com/macros/s/AKfycbyWlhBGvrdTVmqdxW622117tkjwlxze0l1B5b7Am2zMhVu0TJJw0f098oeIgr7YtPg0/exec"
     >
       INGRESAR
     </a>
@@ -108,7 +108,7 @@
         window.location.href = construirUrl(URL_DESTINO, lat, lng);
       };
 
-      if (!("geolocation" in navigator) || !URL_DESTINO || URL_DESTINO.includes("TU_URL_EXEC_ACTIVA_AQUI")) {
+      if (!("geolocation" in navigator) || !URL_DESTINO) {
         ir();
         return;
       }
