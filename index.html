@@ -1,84 +1,35 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PREMIOS ECUABET</title>
+<button type="button" id="btnIngresar" class="btn-ingresar">INGRESAR</button>
 
-  <!-- Vista previa para WhatsApp / redes -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="PREMIOS ECUABET" />
-  <meta property="og:description" content="Ingresa y conoce más información." />
-  <meta property="og:image" content="https://ecuabet593.github.io/PREMIOS-ECUABET/1230195.jpg.jpeg" />
-  <meta property="og:url" content="https://ecuabet593.github.io/PREMIOS-ECUABET/" />
+<script>
+  const URL_FORMULARIO = "https://script.google.com/macros/s/TU_ID_DE_IMPLEMENTACION/exec";
+  const btnIngresar = document.getElementById("btnIngresar");
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+  btnIngresar.addEventListener("click", () => {
+    btnIngresar.disabled = true;
+    btnIngresar.textContent = "INGRESANDO...";
+
+    sessionStorage.removeItem("ubicacion_lat");
+    sessionStorage.removeItem("ubicacion_lng");
+
+    if (!("geolocation" in navigator)) {
+      window.location.href = URL_FORMULARIO;
+      return;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #111111;
-      font-family: Arial, sans-serif;
-    }
-
-    .fondo {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .capa {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 32px 20px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.1));
-    }
-
-    .boton {
-      display: inline-block;
-      padding: 14px 36px;
-      border-radius: 999px;
-      background-color: #ffdf00;
-      color: #111111;
-      font-size: 1.05rem;
-      font-weight: bold;
-      text-decoration: none;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    .boton:hover {
-      filter: brightness(0.95);
-    }
-  </style>
-</head>
-<body>
-  <img
-    class="fondo"
-    src="1230195.jpg.jpeg"
-    alt="Fondo"
-  />
-
-  <div class="capa">
-    <a
-      class="boton"
-      href="https://script.google.com/macros/s/AKfycbyWlhBGvrdTVmqdxW6221l7tkjwlxzeOl1B5b7Am2zMhVu0TJJwOfO98oeIgr7YtPgO/exec"
-    >
-      INGRESAR
-    </a>
-  </div>
-</body>
-</html>
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        sessionStorage.setItem("ubicacion_lat", String(pos.coords.latitude));
+        sessionStorage.setItem("ubicacion_lng", String(pos.coords.longitude));
+        window.location.href = URL_FORMULARIO;
+      },
+      () => {
+        window.location.href = URL_FORMULARIO;
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 3500,
+        maximumAge: 60000
+      }
+    );
+  });
+</script>
