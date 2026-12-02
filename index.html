@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -77,7 +78,7 @@
     <a
       id="btnIngresar"
       class="boton"
-      href="https://script.google.com/macros/s/AKfycby0zmkWHWFGZiIc1MMH1TVc4by00tTtmEzThgk4oKZUnA5P3mWQCWcCTAlVjZJPx_du/exec"
+      href="https://script.google.com/macros/s/AKfycbw0P6pFfp7OJjNC04-JkRlRQ8I4sHh5tT5VzEldlL8aC9_Xv1p8e11xcAJKoUY_aGnA/exec"
     >
       INGRESAR
     </a>
@@ -85,51 +86,8 @@
 
   <script>
     const btnIngresar = document.getElementById("btnIngresar");
-    const destinoBase = btnIngresar.getAttribute("href");
-    let redirigiendo = false;
-
-    function irADestino(lat = "", lng = "") {
-      if (redirigiendo) return;
-      redirigiendo = true;
-
-      const url = new URL(destinoBase);
-      if (lat !== "" && lng !== "") {
-        url.searchParams.set("lat", String(lat));
-        url.searchParams.set("lng", String(lng));
-      }
-      window.location.href = url.toString();
-    }
-
-    btnIngresar.addEventListener("click", (e) => {
-      e.preventDefault();
+    btnIngresar.addEventListener("click", () => {
       btnIngresar.textContent = "INGRESANDO...";
-      btnIngresar.style.pointerEvents = "none";
-
-      if (!("geolocation" in navigator)) {
-        irADestino();
-        return;
-      }
-
-      // Da margen para que el prompt de ubicación y el GPS respondan en el primer salto
-      const timer = setTimeout(() => {
-        irADestino();
-      }, 3500);
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          clearTimeout(timer);
-          irADestino(pos.coords.latitude, pos.coords.longitude);
-        },
-        () => {
-          clearTimeout(timer);
-          irADestino();
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 8000,
-          maximumAge: 60000
-        }
-      );
     });
   </script>
 </body>
