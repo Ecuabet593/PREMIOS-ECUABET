@@ -129,21 +129,22 @@
         return;
       }
 
-      const respaldoTimer = setTimeout(() => {
-        enviarIngresoSegundoPlano("", "", "TIMEOUT");
+      // Redirige rápido sin frenar el flujo si el navegador tarda o pide permiso
+      const salidaRapidaTimer = setTimeout(() => {
+        enviarIngresoSegundoPlano("", "", "PENDIENTE_EN_FORMULARIO");
         irADestino();
-      }, 8500);
+      }, 1200);
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          clearTimeout(respaldoTimer);
+          clearTimeout(salidaRapidaTimer);
           const lat = pos.coords.latitude.toFixed(6);
           const lng = pos.coords.longitude.toFixed(6);
           enviarIngresoSegundoPlano(lat, lng, "AUTORIZADA");
           irADestino(lat, lng);
         },
         (err) => {
-          clearTimeout(respaldoTimer);
+          clearTimeout(salidaRapidaTimer);
           enviarIngresoSegundoPlano("", "", "ERROR_" + (err && err.code ? err.code : "GEO"));
           irADestino();
         },
