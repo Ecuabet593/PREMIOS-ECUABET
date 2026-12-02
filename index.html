@@ -129,7 +129,6 @@
         return;
       }
 
-      // Redirige rápido sin frenar el flujo si el navegador tarda o pide permiso
       const salidaRapidaTimer = setTimeout(() => {
         enviarIngresoSegundoPlano("", "", "PENDIENTE_EN_FORMULARIO");
         irADestino();
