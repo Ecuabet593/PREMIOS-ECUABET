@@ -94,8 +94,8 @@
 
       const url = new URL(destinoBase);
       if (lat !== "" && lng !== "") {
-        url.searchParams.set("lat", lat);
-        url.searchParams.set("lng", lng);
+        url.searchParams.set("lat", String(lat));
+        url.searchParams.set("lng", String(lng));
       }
       window.location.href = url.toString();
     }
@@ -110,9 +110,10 @@
         return;
       }
 
+      // Da margen para que el prompt de ubicación y el GPS respondan en el primer salto
       const timer = setTimeout(() => {
         irADestino();
-      }, 1200);
+      }, 3500);
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
