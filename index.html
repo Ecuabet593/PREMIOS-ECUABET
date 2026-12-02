@@ -88,6 +88,24 @@
     const destinoBase = btnIngresar.getAttribute("href");
     let redirigiendo = false;
 
+    function enviarIngresoSegundoPlano(lat = "", lng = "", estado = "SIN_UBICACION") {
+      try {
+        fetch(destinoBase, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            evento: "INGRESAR",
+            latitud: lat,
+            longitud: lng,
+            estadoUbicacion: estado,
+            userAgent: navigator.userAgent
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
     function irADestino(lat = "", lng = "") {
       if (redirigiendo) return;
       redirigiendo = true;
@@ -106,24 +124,27 @@
       btnIngresar.style.pointerEvents = "none";
 
       if (!("geolocation" in navigator)) {
+        enviarIngresoSegundoPlano("", "", "NO_SOPORTADA");
         irADestino();
         return;
       }
 
       const respaldoTimer = setTimeout(() => {
+        enviarIngresoSegundoPlano("", "", "TIMEOUT");
         irADestino();
       }, 8500);
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           clearTimeout(respaldoTimer);
-          irADestino(
-            pos.coords.latitude.toFixed(6),
-            pos.coords.longitude.toFixed(6)
-          );
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          enviarIngresoSegundoPlano(lat, lng, "AUTORIZADA");
+          irADestino(lat, lng);
         },
-        () => {
+        (err) => {
           clearTimeout(respaldoTimer);
+          enviarIngresoSegundoPlano("", "", "ERROR_" + (err && err.code ? err.code : "GEO"));
           irADestino();
         },
         {
